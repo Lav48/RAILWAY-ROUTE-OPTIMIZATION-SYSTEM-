@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style4.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <h1>Welcome, Admin</h1>
+
+        <!-- Display currently selected subject -->
+        <p>Currently selected subject: <span id="current-subject">None</span></p>
+
+        <!-- Subject selection form -->
+        <form action="/select_subject" method="POST" class="subject-form">
+            <label for="subject">Select Subject:</label>
+            <select name="subject" id="subject" required>
+                <option value="">--Choose Subject--</option>
+                <option value="Maths">Maths</option>
+                <option value="Physics">Physics</option>
+                <option value="Chemistry">Chemistry</option>
+            </select>
+            <button type="submit">Set Subject</button>
+        </form>
+
+        <!-- OTP display area -->
+        <div id="otp-display" style="margin-top: 15px; font-weight: bold; color: #007BFF;"></div>
+
+        <!-- Dashboard options -->
+        <div class="dashboard-options" style="margin-top: 15px;">
+            <button id="generate-otp-btn" class="btn">Generate OTP</button>
+            <a href="/view_attendance" class="btn">View Attendance</a>
+            <a href="/logout" class="btn logout">Logout</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Display currently selected subject
+            fetch('/get_selected_subject')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('current-subject').textContent = data.selected_subject;
+                });
+
+            const subjectDropdown = document.getElementById('subject');
+            const otpButton = document.getElementById('generate-otp-btn');
+            const otpDisplay = document.getElementById('otp-display');
+
+            // Enable or disable OTP button based on subject selection
+            subjectDropdown.addEventListener('change', function () {
+                if (subjectDropdown.value) {
+                    otpButton.disabled = false;
+                    otpButton.classList.remove('disabled');
+                } else {
+                    otpButton.disabled = true;
+                    otpButton.classList.add('disabled');
+                    otpDisplay.textContent = '';  // Clear OTP display if no subject selected
+                }
+            });
+
+            // Initially disable OTP button if no subject selected
+            // if (!subjectDropdown.value) {
+            //     otpButton.disabled = true;
+            //     otpButton.classList.add('disabled');
+            // }
+
+            // Generate OTP and display it inline
+            otpButton.addEventListener('click', function () {
+                fetch('/generate_otp_admin')
+                    .then(response => response.text())
+                    .then(otp => {
+                        otpDisplay.textContent = `OTP: ${otp} (valid for 60 seconds)`;
+                    })
+                    .catch(() => {
+                        otpDisplay.textContent = 'Error generating OTP. Please try again.';
+                    });
+            });
+        });
+    </script>
+</body>
+</html>

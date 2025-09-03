@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Route Result</title>
+    <link rel="stylesheet" href="style_result.css"> <!-- You will provide this -->
+    <!-- Optional: Add external graph library (e.g., Vis.js CDN) -->
+    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <style>
+        #graph-container {
+            width: 100%;
+            height: 500px;
+            border: 1px solid #ccc;
+            margin-top: 30px;
+            background: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-bg">
+        <div class="container">
+            <h1>Optimal Route</h1>
+            <p><strong>Source:</strong> <span id="source-result"></span></p>
+            <p><strong>Destination:</strong> <span id="destination-result"></span></p>
+            <p><strong>Total Distance:</strong> <span id="distance-result"></span> km</p>
+            <p><strong>Total Time:</strong> <span id="time-result"></span> mins</p>
+            <p><strong>Total Cost:</strong> ₹<span id="cost-result"></span></p>
+            <!-- Algorithm line REMOVED here -->
+
+            <h2>Visualized Route Graph</h2>
+            <div id="graph-container"></div>
+        </div>
+    </div>
+
+    <footer class="foot">
+        <p>&copy; DAA project - Brainstormers 2025</p>
+    </footer>
+
+    <script src="result.js"></script> <!-- You will provide this -->
+</body>
+</html>

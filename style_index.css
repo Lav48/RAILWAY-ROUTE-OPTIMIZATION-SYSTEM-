@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  height: 100%;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Background and Layout */
+.main-bg {
+  background: linear-gradient(to right, #1673ff, #39c2f1);
+  background-image: url(train3.jpg);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.overlay {
+  text-align: center;
+  color: white;
+  padding: 20px;
+  width: 100%;
+  max-width: 500px;
+}
+
+/* Headings */
+.title {
+  font-size: 3.2rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+  background-color: rgba(1, 1, 1, 0.5);
+}
+
+.subtitle {
+  font-size: 2.1rem;
+  font-weight: 400;
+  margin-bottom: 30px;
+  background-color: rgba(0, 0, 0, 0.15);
+}
+
+/* Form Container */
+.form-container {
+  padding: 25px 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  color: #333;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.form-container h2 {
+  margin-bottom: 20px;
+  font-size: 1.4rem;
+}
+
+/* Selects */
+select {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  appearance: none;
+}
+
+/* New Shift Select Specific */
+#shift {
+  margin-bottom: 15px;
+}
+
+/* Button */
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: #218838;
+}
+
+/* Footer */
+footer {
+  background-color: rgba(0, 0, 0, 0.15);
+}
+
+footer p {
+  margin-top: 30px;
+  font-size: 0.95rem;
+  font-weight: bold;
+}
